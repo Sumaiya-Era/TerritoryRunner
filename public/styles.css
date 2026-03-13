@@ -1,0 +1,128 @@
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+
+.logo-shadow {
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+}
+
+.btn-shadow {
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+}
+
+.hero-gradient {
+  background: linear-gradient(to bottom right, #10b981, #059669, #0d9488);
+}
+
+.bg-emerald-custom {
+  background-color: #10b981;
+}
+
+.bg-emerald-custom-hover:hover {
+  background-color: #059669;
+}
+
+.text-emerald-custom {
+  color: #10b981;
+}
+
+.nav-tab-active {
+  background-color: #10b981;
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+}
+
+.run-btn-start {
+  background-color: white;
+  color: #059669;
+}
+
+.run-btn-stop {
+  background-color: #ef4444;
+  color: white;
+}
+
+.transition-smooth {
+  transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #059669;
+}
+
+.social-icon:hover {
+  color: #059669;
+}
+
+
+.mobile-menu-enter {
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.backdrop-blur-custom {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.stats-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .stats-number {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .hero-title {
+    font-size: 3rem;
+    line-height: 1.1;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+  }
+
+  .stats-number {
+    font-size: 1.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: 3.75rem;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}

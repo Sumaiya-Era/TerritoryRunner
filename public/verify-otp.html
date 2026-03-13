@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email - TerritoryRunner</title>
+  <meta name="description" content="Verify your TerritoryRunner account with the OTP sent to your email.">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              500: '#10b981',
+              600: '#059669',
+            },
+            teal: {
+              600: '#0d9488',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .otp-input {
+      width: 3rem;
+      height: 3.5rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .otp-input:focus {
+      border-color: #10b981;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-base-100">
+  <!-- Main Container -->
+  <div class="min-h-screen flex items-center justify-center p-8">
+    <div class="w-full max-w-md">
+      <!-- Logo -->
+      <a href="/" class="flex items-center justify-center gap-2.5 mb-8">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 logo-shadow">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13.5 2c-5.629 0-10.212 4.436-10.475 10h-3.025l4.537 5.917 4.463-5.917h-2.975c.26-3.902 3.508-7 7.475-7 4.136 0 7.5 3.364 7.5 7.5s-3.364 7.5-7.5 7.5c-2.381 0-4.502-1.119-5.876-2.854l-1.847 2.449c1.919 2.088 4.664 3.405 7.723 3.405 5.798 0 10.5-4.702 10.5-10.5s-4.702-10.5-10.5-10.5z" />
+          </svg>
+        </div>
+        <span class="text-lg font-bold tracking-tight text-base-content">TerritoryRunner</span>
+      </a>
+
+      <!-- Card -->
+      <div class="card bg-base-100 shadow-xl border border-base-300">
+        <div class="card-body p-8">
+          <!-- Icon -->
+          <div class="flex justify-center mb-4">
+            <div class="h-16 w-16 rounded-full bg-emerald-100 flex items-center justify-center">
+              <svg class="h-8 w-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Heading -->
+          <h1 class="text-2xl font-bold text-base-content text-center mb-2">Verify your email</h1>
+          <p class="text-base-content/60 text-center mb-6">
+            We've sent a 6-digit code to<br>
+            <span id="userEmail" class="font-medium text-base-content">your email</span>
+          </p>
+
+          <!-- Alert -->
+          <div id="alertContainer" class="hidden mb-6">
+            <div id="alertBox" class="alert">
+              <span id="alertMessage"></span>
+            </div>
+          </div>
+
+          <!-- OTP Form -->
+          <form id="otpForm" class="space-y-6">
+            <!-- OTP Inputs -->
+            <div class="flex justify-center gap-2">
+              <input type="text" class="input input-bordered otp-input" maxlength="1" data-index="0" inputmode="numeric" pattern="[0-9]" required>
+              <input type="text" class="input input-bordered otp-input" maxlength="1" data-index="1" inputmode="numeric" pattern="[0-9]" required>
+              <input type="text" class="input input-bordered otp-input" maxlength="1" data-index="2" inputmode="numeric" pattern="[0-9]" required>
+              <input type="text" class="input input-bordered otp-input" maxlength="1" data-index="3" inputmode="numeric" pattern="[0-9]" required>
+              <input type="text" class="input input-bordered otp-input" maxlength="1" data-index="4" inputmode="numeric" pattern="[0-9]" required>
+              <input type="text" class="input input-bordered otp-input" maxlength="1" data-index="5" inputmode="numeric" pattern="[0-9]" required>
+            </div>
+
+            <!-- Timer -->
+            <p class="text-center text-sm text-base-content/60">
+              Code expires in <span id="timer" class="font-medium text-emerald-600">5:00</span>
+            </p>
+
+            <!-- Submit Button -->
+            <button 
+              type="submit" 
+              id="submitBtn"
+              class="btn w-full bg-emerald-500 text-white border-none hover:bg-emerald-600 btn-shadow"
+            >
+              <span id="submitText">Verify Email</span>
+              <span id="loadingSpinner" class="loading loading-spinner loading-sm hidden"></span>
+            </button>
+          </form>
+
+          <!-- Resend -->
+          <div class="text-center mt-6">
+            <p class="text-sm text-base-content/60 mb-2">Didn't receive the code?</p>
+            <button 
+              id="resendBtn" 
+              onclick="resendOTP()" 
+              class="btn btn-ghost btn-sm text-emerald-600 hover:bg-emerald-50"
+              disabled
+            >
+              Resend Code
+            </button>
+          </div>
+
+          <!-- Back to Login -->
+          <div class="text-center mt-4">
+            <a href="/login" class="text-sm text-base-content/60 hover:text-emerald-600">
+              Back to login
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/otp.js"></script>
+</body>
+</html>

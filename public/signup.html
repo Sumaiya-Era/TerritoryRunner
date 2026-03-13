@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - TerritoryRunner</title>
+  <meta name="description" content="Create your TerritoryRunner account and join the ultimate running community.">
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              500: '#10b981',
+              600: '#059669',
+            },
+            teal: {
+              600: '#0d9488',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-base-100">
+  <!-- Main Container -->
+  <div class="min-h-screen flex">
+    <!-- Left Side - Form -->
+    <div class="flex-1 flex items-center justify-center p-8">
+      <div class="w-full max-w-md">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2.5 mb-8">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 logo-shadow">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13.5 2c-5.629 0-10.212 4.436-10.475 10h-3.025l4.537 5.917 4.463-5.917h-2.975c.26-3.902 3.508-7 7.475-7 4.136 0 7.5 3.364 7.5 7.5s-3.364 7.5-7.5 7.5c-2.381 0-4.502-1.119-5.876-2.854l-1.847 2.449c1.919 2.088 4.664 3.405 7.723 3.405 5.798 0 10.5-4.702 10.5-10.5s-4.702-10.5-10.5-10.5z" />
+            </svg>
+          </div>
+          <span class="text-lg font-bold tracking-tight text-base-content">TerritoryRunner</span>
+        </a>
+
+        <!-- Heading -->
+        <h1 class="text-3xl font-bold text-base-content mb-2">Create your account</h1>
+        <p class="text-base-content/60 mb-8">Join the ultimate running community today.</p>
+
+        <!-- Alert -->
+        <div id="alertContainer" class="hidden mb-6">
+          <div id="alertBox" class="alert">
+            <span id="alertMessage"></span>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form id="signupForm" class="space-y-5">
+          <!-- Name -->
+          <div class="form-control">
+            <label class="label" for="name">
+              <span class="label-text font-medium">Full Name</span>
+            </label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              placeholder="John Doe" 
+              class="input input-bordered w-full focus:border-emerald-500 focus:ring-emerald-500" 
+              required
+              minlength="2"
+              maxlength="50"
+            >
+          </div>
+
+          <!-- Email -->
+          <div class="form-control">
+            <label class="label" for="email">
+              <span class="label-text font-medium">Email Address</span>
+            </label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="john@example.com" 
+              class="input input-bordered w-full focus:border-emerald-500 focus:ring-emerald-500" 
+              required
+            >
+          </div>
+
+          <!-- Password -->
+          <div class="form-control">
+            <label class="label" for="password">
+              <span class="label-text font-medium">Password</span>
+            </label>
+            <div class="relative">
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                placeholder="Minimum 6 characters" 
+                class="input input-bordered w-full pr-10 focus:border-emerald-500 focus:ring-emerald-500" 
+                required
+                minlength="6"
+              >
+              <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/40 hover:text-base-content">
+                <svg id="eyeIcon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                <svg id="eyeOffIcon" class="h-5 w-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                </svg>
+              </button>
+            </div>
+            <label class="label">
+              <span class="label-text-alt text-base-content/50">Must be at least 6 characters</span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            id="submitBtn"
+            class="btn w-full bg-emerald-500 text-white border-none hover:bg-emerald-600 btn-shadow"
+          >
+            <span id="submitText">Create Account</span>
+            <span id="loadingSpinner" class="loading loading-spinner loading-sm hidden"></span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider my-8">OR</div>
+
+        <!-- Login Link -->
+        <p class="text-center text-base-content/60">
+          Already have an account? 
+          <a href="/login" class="text-emerald-600 font-medium hover:underline">Log in</a>
+        </p>
+      </div>
+    </div>
+
+  
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
